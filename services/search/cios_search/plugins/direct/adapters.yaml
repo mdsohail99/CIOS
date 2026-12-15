@@ -1,0 +1,91 @@
+# Direct company portal adapters — company → portal URL → strategy.
+# Classification source: scripts/probe_direct_portals.py (run 2026-08-01).
+#
+# strategy:
+#   official_api — a public, zero-auth JSON endpoint exists; call it directly.
+#   agentic       — the portal is JS-rendered / blocks plain HTTP; open a browser
+#                   (modern headless + masking on the user's machine), let the LLM
+#                   read the rendered page, extract listings. If the browser is
+#                   also challenged -> 0 jobs + reason "portal_unknown".
+#
+# portal: the careers landing URL used for the agentic path (and as the
+#         canonical detail-page base).
+# api:    the exact endpoint for official_api strategies (verified live).
+# blocked: true means plain HTTP gets challenged (400/403/406) — agentic required,
+#         with a portal_unknown fallback if the browser is challenged too.
+
+direct_portals:
+  amazon:
+    name: Amazon
+    strategy: official_api
+    portal: https://www.amazon.jobs
+    api: https://www.amazon.jobs/en/search.json
+    aliases:
+      - AWS
+      - Amazon Web Services
+    notes: "Verified 200 JSON 2026-08-01. Page via offset, result_limit max 100, base_query/loc_query filters."
+  microsoft:
+    name: Microsoft
+    strategy: agentic
+    portal: https://apply.careers.microsoft.com/careers
+    aliases:
+      - GitHub
+    notes: "JS SPA. Undocumented /api/application/v2/ exists but path unknown — reverse-engineer later; agentic meanwhile."
+  google:
+    name: Google
+    strategy: agentic
+    portal: https://www.google.com/about/careers/applications/jobs/results/
+    aliases:
+      - Alphabet
+      - DeepMind
+      - Google DeepMind
+      - YouTube
+    notes: "BOQ batchexecute RPC, ~1MB JS page. No clean REST API."
+  apple:
+    name: Apple
+    strategy: agentic
+    portal: https://jobs.apple.com/en-us/search
+    notes: "JS-rendered; job data embedded in HTML."
+  meta:
+    name: Meta
+    strategy: agentic
+    portal: https://www.metacareers.com/jobsearch/
+    aliases:
+      - Facebook
+      - FB
+      - Meta Platforms
+      - Instagram
+      - WhatsApp
+    blocked: true
+    notes: "Blocks plain HTTP (400). GraphQL behind SPA."
+  tesla:
+    name: Tesla
+    strategy: agentic
+    portal: https://www.tesla.com/careers
+    blocked: true
+    notes: "Blocks plain HTTP (403)."
+  netflix:
+    name: Netflix
+    strategy: agentic
+    portal: https://jobs.netflix.com/
+    notes: "Next.js SPA; /search path 404s from plain HTTP."
+  samsung:
+    name: Samsung
+    strategy: agentic
+    portal: https://www.samsungcareers.com
+    notes: "No public API, no SSR signals — browser-read."
+  spotify:
+    name: Spotify
+    strategy: agentic
+    portal: https://www.lifeatspotify.com
+    notes: "JS-rendered."
+  nvidia:
+    name: Nvidia
+    strategy: official_api
+    portal: https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite
+    notes: "Verified 200 (1737 jobs) 2026-08-01 via Workday CXS POST — endpoint auto-derived from portal URL. POST json {limit,offset,searchText,appliedFacets}; page via offset; honor Retry-After on 429; browser-like UA+origin+referer required."
+  stryker:
+    name: Stryker
+    strategy: official_api
+    portal: https://stryker.wd1.myworkdayjobs.com/StrykerCareers
+    notes: "Verified 200 (100 jobs sampled) 2026-08-01 via Workday CXS POST, tenant-generic derivation."

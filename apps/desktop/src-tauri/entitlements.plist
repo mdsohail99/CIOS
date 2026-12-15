@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- CIOS desktop entitlements (macOS). Minimal set: no network server
+	     entitlement is needed — the app only talks to 127.0.0.1 — and no
+	     JIT / unsigned-memory entitlements. Add entries here only when a
+	     macOS feature (e.g. keychain access via the vault) requires it. -->
+	<key>com.apple.security.app-sandbox</key>
+	<false/>
+	<key>com.apple.security.network.client</key>
+	<true/>
+</dict>
+</plist>

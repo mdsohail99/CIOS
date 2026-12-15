@@ -1,0 +1,3 @@
+preset = "basic"
+python-interpreter-path = "../../apps/api/.venv/Scripts/python.exe"
+search-path = [".", "src", "../../apps/api"]

@@ -1,0 +1,6 @@
+# Gitleaks allowlist — verified false-positive fingerprints (NOT secrets).
+#
+# Idealist Algolia public client-side search-only key (visible in Idealist's
+# public page HTML; read-only search on a public index, overridable via
+# IDEALIST_APP_ID / IDEALIST_SEARCH_KEY). No other fingerprint is allowlisted.
+services/search/cios_search/plugins/idealist/plugin.py:generic-api-key:57

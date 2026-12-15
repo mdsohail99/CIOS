@@ -1,0 +1,218 @@
+{
+ "id": "settings",
+ "name": "Settings",
+ "description": "The one central Settings page: profile, automation, providers, sources, Gmail, privacy, plugins.",
+ "version": "1.0.0",
+ "core": true,
+ "toggleable": false,
+ "routes": [
+  {
+   "path": "/api/v1/settings",
+   "methods": [
+    "GET",
+    "PATCH"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/plugins",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/plugins/{plugin_id}",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/plugins/{plugin_id}/toggle",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/plugins/{plugin_id}/config",
+   "methods": [
+    "GET",
+    "PUT"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/feature-flags",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/config",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/providers",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/providers/routing",
+   "methods": [
+    "GET",
+    "PUT"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/mcp/servers",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/saved-searches",
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/settings/:section",
+   "methods": [
+    "GET"
+   ],
+   "kind": "ui"
+  },
+  {
+   "path": "/api/v1/data/export",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/data/delete",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/mcp/servers/{server_id}/toggle",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/providers/{provider_id}/toggle",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/providers/{provider_id}/security",
+   "methods": [
+    "PUT"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/providers/{provider_id}/key",
+   "methods": [
+    "GET",
+    "POST",
+    "DELETE"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/providers/{provider_id}/models",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/providers/{provider_id}/test",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/alerts/sink",
+   "methods": [
+    "GET",
+    "PUT"
+   ],
+   "kind": "api"
+  }
+ ],
+ "permissions": [
+  "settings.read",
+  "settings.write",
+  "config.read",
+  "config.write",
+  "providers.read",
+  "providers.write",
+  "events.publish",
+  "mcp.call"
+ ],
+ "config_schema": {
+  "mode": {
+   "type": "string",
+   "default": "review",
+   "description": "Apply mode (core settings).",
+   "storage": "core.settings",
+   "enum": [
+    "review",
+    "hybrid",
+    "auto"
+   ]
+  },
+  "autoCapPerDay": {
+   "type": "integer",
+   "default": 10,
+   "description": "Auto-apply cap per day, 1-50 (core settings).",
+   "storage": "core.settings",
+   "minimum": 1,
+   "maximum": 50
+  },
+  "autoStopped": {
+   "type": "boolean",
+   "default": false,
+   "description": "Instant stop for Hybrid/Auto preparing (core settings).",
+   "storage": "core.settings"
+  },
+  "notificationPreferences": {
+   "type": "object",
+   "default": {},
+   "description": "Notification preferences object (core settings).",
+   "storage": "core.settings"
+  }
+ },
+ "dependencies": [],
+ "events_published": [
+  "mode.changed"
+ ],
+ "events_subscribed": [],
+ "frontend": {
+  "route": "/settings/:section",
+  "page": "apps/web/src/plugins/settings/page.tsx",
+  "feature_dir": "apps/web/src/plugins/settings/hooks/",
+  "note": "Sealed plugin package (spec \u00a717): the Settings section is a package \u2014 manifest, router and services live under apps/api/src/plugins/settings/ (frontend: apps/web/src/plugins/settings/). Core surface, not toggleable. Seven sections: profile, automation, providers, sources, gmail, privacy, appearance. Publishes mode.changed (activity subscribes; audit action stays settings.mode_changed)."
+ }
+}

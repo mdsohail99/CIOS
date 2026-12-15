@@ -1,0 +1,79 @@
+{
+ "id": "activity",
+ "name": "Activity",
+ "description": "Activity feed over the hash-chained audit log, with integrity check.",
+ "version": "1.0.0",
+ "core": true,
+ "toggleable": false,
+ "routes": [
+  {
+   "path": "/api/v1/audit-log",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/audit-log/integrity",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/audit-log/export",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/audit-log/stream",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/audit-log/purge",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/audit-log/{entry_id}",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/activity",
+   "methods": [
+    "GET"
+   ],
+   "kind": "ui"
+  }
+ ],
+ "permissions": [
+  "activity.read"
+ ],
+ "config_schema": {},
+ "dependencies": [],
+ "events_published": [],
+ "events_subscribed": [
+  "application.prepared",
+  "application.submitted",
+  "application.status_changed",
+  "resume.updated",
+  "mode.changed",
+  "follow_up.approved"
+ ],
+ "frontend": {
+  "route": "/activity",
+  "page": "apps/web/src/plugins/activity/page.tsx",
+  "feature_dir": "apps/web/src/plugins/activity/hooks/",
+  "note": "Sealed plugin package (spec \u00a717): the Activity section is a package \u2014 manifest, router and subscribers live under apps/api/src/plugins/activity/ (frontend: apps/web/src/plugins/activity/). Core surface, not toggleable. Reads the audit log through the Core API and subscribes to the Event Bus: it writes the audit row for each subscribed event (move, don't add \u2014 the publisher no longer writes it inline)."
+ }
+}

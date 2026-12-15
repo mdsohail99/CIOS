@@ -1,0 +1,86 @@
+{
+ "id": "skills",
+ "name": "Skills",
+ "description": "Skills gap analysis against a job, market demand, learning paths.",
+ "version": "1.0.0",
+ "core": false,
+ "toggleable": true,
+ "routes": [
+  {
+   "path": "/api/v1/skills/gap",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/skills/career-advisor",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/skills",
+   "methods": [
+    "GET"
+   ],
+   "kind": "ui"
+  },
+  {
+   "path": "/api/v1/learning/providers",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/learning/providers/{provider_id}/toggle",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/learning/providers/{provider_id}/key",
+   "methods": [
+    "GET",
+    "POST",
+    "DELETE"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/learning/courses",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/learning/paths",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  }
+ ],
+ "permissions": [
+  "skills.read",
+  "jobs.read",
+  "providers.read",
+  "providers.write"
+ ],
+ "config_schema": {},
+ "dependencies": [
+  "jobs"
+ ],
+ "events_published": [],
+ "events_subscribed": [],
+ "frontend": {
+  "route": "/skills",
+  "page": "apps/web/src/plugins/skills/page.tsx",
+  "feature_dir": "apps/web/src/plugins/skills/hooks/",
+  "note": "Sealed plugin package (spec \u00a717): the Skills section is a package \u2014 manifest, router and services live under apps/api/src/plugins/skills/ (frontend: apps/web/src/plugins/skills/). The page reads Jobs through the Core API to pick a job for gap analysis, and lists learning providers/paths from the plugin router. Learning-provider enable state lives in ConfigEntry (plugin_id 'learning-provider:<id>', key 'security') \u2014 the same central pattern as LLM providers."
+ }
+}

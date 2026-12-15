@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cios-search"
+version = "1.0.0"
+description = "CIOS job search service — multi-source plugins, public-listings parsers, ingestion runner"
+license = "PolyForm-Noncommercial-1.0.0"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx==0.28.1",
+    "httpcore==1.0.9",
+    "beautifulsoup4==4.12.3",
+    "sqlalchemy==2.0.36",
+    "playwright==1.65.3",
+    "PyYAML==6.0.4",
+    "packaging==26.4",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["cios_search*"]
+
+[tool.setuptools.package-data]
+cios_search = ["**/*.yaml", "**/*.json.gz"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100

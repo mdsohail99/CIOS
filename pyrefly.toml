@@ -1,0 +1,25 @@
+# Pyrefly configuration for the CIOS monorepo (apps/api + services + scripts).
+preset = "basic"
+python-interpreter-path = "apps/api/.venv/Scripts/python.exe"
+search-path = [
+  ".",
+  "apps/api",
+  "apps/api/tests/unit",
+  "services/search",
+  "services/agent-worker/src",
+  "services/browser-worker/src",
+  "services/email-sync/src",
+  "tests/e2e/scripts",
+]
+replace-imports-with-any = [
+  "opentelemetry.instrumentation.httpx.*",
+]
+project-excludes = [
+  "**/__pycache__",
+  "**/.venv",
+  "**/node_modules",
+  "apps/desktop/src-tauri/target",
+  "apps/desktop/src-tauri/.pyi-work",
+  "apps/desktop/src-tauri/sidecar",
+  "backups",
+]

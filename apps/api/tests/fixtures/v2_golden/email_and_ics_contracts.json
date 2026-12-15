@@ -1,0 +1,117 @@
+{
+  "source": "CIOS V2 tests/test_email_parser.py + V3 email_sync/gmail_sync & RFC 5545 calendar contracts",
+  "email_samples": [
+    {
+      "id": "ack_v3",
+      "origin": "v3_parity",
+      "sender": "careers@acme.com",
+      "subject": "Application Received - Backend Engineer",
+      "body": "Thank you for applying to Acme. We received your application and will review it shortly.",
+      "expected_kind": "acknowledgement",
+      "strict": true
+    },
+    {
+      "id": "shortlist_v3",
+      "origin": "v3_parity",
+      "sender": "talent@acme.com",
+      "subject": "You have been shortlisted",
+      "body": "Good news! Your application has progressed to the next stage of our hiring process.",
+      "expected_kind": "shortlist",
+      "strict": true
+    },
+    {
+      "id": "assessment_v3",
+      "origin": "v3_parity",
+      "sender": "noreply@hackerrank.com",
+      "subject": "Complete your online assessment",
+      "body": "Please complete this HackerRank coding challenge within 72 hours.",
+      "expected_kind": "assessment",
+      "strict": true
+    },
+    {
+      "id": "interview_v2",
+      "origin": "v2_test_email_parser",
+      "sender": "recruiter@google.com",
+      "subject": "Interview Invitation - Senior React Engineer",
+      "body": "We would like to schedule an interview for the Senior React Engineer position. Please let us know your availability for a technical interview next week.",
+      "expected_kind": "interview",
+      "strict": true
+    },
+    {
+      "id": "offer_v2",
+      "origin": "v2_test_email_parser",
+      "sender": "hr@canva.com",
+      "subject": "Offer Letter - Senior React Engineer",
+      "body": "We are pleased to offer you the position of Senior React Engineer with a starting salary of $180,000 per year.",
+      "expected_kind": "offer",
+      "strict": true
+    },
+    {
+      "id": "rejection_v2_unsuccessful",
+      "origin": "v3_parity",
+      "sender": "careers@acme.com",
+      "subject": "Update on your application",
+      "body": "We regret to inform you that your application was unsuccessful and we are not proceeding.",
+      "expected_kind": "rejection",
+      "strict": true
+    },
+    {
+      "id": "rejection_v2_move_forward",
+      "origin": "v2_test_email_parser",
+      "sender": "careers@atlassian.com",
+      "subject": "Update on your application",
+      "body": "Thank you for applying to Atlassian. Unfortunately, we have decided to move forward with other candidates at this time.",
+      "expected_kind": "rejection",
+      "strict": true
+    },
+    {
+      "id": "offer_v2_conditional",
+      "origin": "v2_test_email_parser",
+      "sender": "hr@co.com",
+      "subject": "Conditional Offer",
+      "body": "Conditional offer pending background check. Start date March 1st.",
+      "expected_kind": "offer",
+      "strict": true
+    },
+    {
+      "id": "other_v2",
+      "origin": "v2_test_email_parser",
+      "sender": "newsletter@medium.com",
+      "subject": "Weekly tech digest",
+      "body": "Here are this week's top stories in tech.",
+      "expected_kind": "other",
+      "strict": true
+    }
+  ],
+  "ics_samples": [
+    {
+      "name": "folded_tzid_with_meeting_link_and_valarm",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Acme Hiring//EN\r\nBEGIN:VEVENT\r\nUID:interview-tz-001@acme.example\r\nSUMMARY:Technical Interview\\, Senior\r\n  Backend Engineer\r\nDTSTART;TZID=America/New_York:20260728T140000\r\nDTEND;TZID=America/New_York:20260728T150000\r\nLOCATION:Remote (Zoom)\r\nDESCRIPTION:Join us via https://meet.google.com/abc-\r\n defg-hij for the panel.\\nPlease prepare a short walkthrough.\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nTRIGGER:-PT15M\r\nDESCRIPTION:Reminder\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "expected": {
+        "uid": "interview-tz-001@acme.example",
+        "summary": "Technical Interview, Senior Backend Engineer",
+        "tzid": "America/New_York",
+        "all_day": false,
+        "floating": false,
+        "starts_at_iso_prefix": "2026-07-28T14:00:00",
+        "ends_at_iso_prefix": "2026-07-28T15:00:00",
+        "meeting_link": "https://meet.google.com/abc-defg-hij"
+      }
+    },
+    {
+      "name": "utc_z_with_duration_and_zoom_link",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:interview-utc-002@example.com\r\nSUMMARY:Final Round Interview\r\nDTSTART:20260805T093000Z\r\nDURATION:PT45M\r\nDESCRIPTION:Zoom link: https://us02web.zoom.us/j/1234567890\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "expected": {
+        "uid": "interview-utc-002@example.com",
+        "summary": "Final Round Interview",
+        "tzid": "UTC",
+        "all_day": false,
+        "floating": false,
+        "starts_at_iso_prefix": "2026-08-05T09:30:00+00:00",
+        "ends_at_iso_prefix": "2026-08-05T10:15:00+00:00",
+        "meeting_link": "https://us02web.zoom.us/j/1234567890",
+        "duration_seconds": 2700
+      }
+    }
+  ]
+}

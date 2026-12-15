@@ -1,0 +1,28 @@
+# Plugin enable flags + semver compatibility (config/plugins.yaml equivalent).
+# A plugin runs only when enabled here AND its class ENABLED flag is True.
+# LinkedIn is enabled at the OWNER'S explicit decision on 2026-11-30
+# ("Include LinkedIn guest scraping, I accept the risk") — guest-only,
+# no login, no CAPTCHA bypass — behind this flag so it can be switched
+# off instantly. Enabled plugins record honest block/failure states with no CAPTCHA/Cloudflare bypass, ever.
+plugins:
+  greenhouse: {enabled: true, min_version: "1.0.0"}
+  ashby: {enabled: true, min_version: "1.0.0"}
+  lever: {enabled: true, min_version: "1.0.0"}
+  smartrecruiters: {enabled: true, min_version: "1.0.0"}
+  direct: {enabled: true, min_version: "1.0.0"}
+  remotive: {enabled: true, min_version: "1.0.0"}
+  himalayas: {enabled: true, min_version: "1.0.0"}
+  remoteok: {enabled: true, min_version: "1.0.0"}
+  arbeitnow: {enabled: true, min_version: "1.0.0"}
+  hackernews: {enabled: true, min_version: "1.0.0"}
+  linkedin: {enabled: true, min_version: "1.0.0"}
+  idealist: {enabled: true, min_version: "1.0.0"}
+  adzuna: {enabled: true, min_version: "1.0.0"}
+  # DISABLED 2026-12-01 — old CIOS agent's answers: Bayt is
+  # headed-only (headless is Cloudflare-blocked; a visible headed
+  # Chrome window on a desktop returned 18-30 listings). Desktop-only
+  # once the Tauri desktop app exists (headed CDP tier then).
+  bayt: {enabled: false, min_version: "1.0.0"}
+  themuse: {enabled: true, min_version: "1.0.0"}
+  builtin: {enabled: true, min_version: "1.0.0"}
+  ycombinator: {enabled: true, min_version: "1.0.0"}

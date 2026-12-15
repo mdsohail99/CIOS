@@ -1,0 +1,130 @@
+name: Release (Windows + Auto-Updater)
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  release-windows:
+    name: Build, sign & publish Windows release
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify updater signing secret is configured
+        shell: pwsh
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:TAURI_SIGNING_PRIVATE_KEY)) {
+            throw "TAURI_SIGNING_PRIVATE_KEY repository secret is required to publish signed auto-updates."
+          }
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Install frontend & desktop dependencies
+        run: |
+          npm ci --prefix apps/web
+          npm ci --prefix apps/desktop
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+
+      - name: Build cios-tailnet sidecar
+        run: npm run build:tailnet --prefix apps/desktop
+
+      - name: Build web PWA dist
+        run: npm run build --prefix apps/web
+
+      - name: Build cios-api sidecar
+        run: |
+          python -m venv apps/api/.venv
+          apps/api/.venv/Scripts/python.exe -m pip install --upgrade pip
+          apps/api/.venv/Scripts/python.exe -m pip install -r apps/api/requirements.txt pyinstaller
+          apps/api/.venv/Scripts/python.exe -m pip install -e services/search
+          apps/api/.venv/Scripts/python.exe -m playwright install chromium --no-shell
+          npm run build:sidecar --prefix apps/desktop
+
+      - name: Build signed desktop installers
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: npm run build --prefix apps/desktop -- --target x86_64-pc-windows-msvc --bundles msi,nsis
+
+      - name: Generate latest.json updater manifest
+        shell: pwsh
+        env:
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          $nsisDir = "apps/desktop/src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis"
+          $exe = Get-ChildItem -Path $nsisDir -Filter "*-setup.exe" | Select-Object -First 1
+          if (-not $exe) { throw "NSIS setup exe not found in $nsisDir" }
+          $sigFile = Get-Item -Path "$($exe.FullName).sig" -ErrorAction SilentlyContinue
+          if (-not $sigFile) { throw "Updater signature (.sig) not found for $($exe.Name)" }
+
+          $conf = Get-Content -Path "apps/desktop/src-tauri/tauri.conf.json" -Raw | ConvertFrom-Json
+          $version = $conf.version
+          $refName = $env:GITHUB_REF_NAME
+          $tag = if ($refName.StartsWith("v")) { $refName } else { "v$version" }
+          $repo = $env:GITHUB_REPOSITORY
+
+          $manifest = [ordered]@{
+            version  = $version
+            notes    = "CIOS $tag release"
+            pub_date = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
+            platforms = [ordered]@{
+              "windows-x86_64" = [ordered]@{
+                signature = (Get-Content -Path $sigFile.FullName -Raw).Trim()
+                url       = "https://github.com/$repo/releases/download/$tag/$($exe.Name)"
+              }
+            }
+          }
+
+          New-Item -ItemType Directory -Force -Path "release-assets" | Out-Null
+          Copy-Item -Path $exe.FullName -Destination "release-assets/$($exe.Name)"
+          Copy-Item -Path $sigFile.FullName -Destination "release-assets/$($sigFile.Name)"
+          $msi = Get-ChildItem -Path "apps/desktop/src-tauri/target/x86_64-pc-windows-msvc/release/bundle/msi" -Filter "*.msi" | Select-Object -First 1
+          if ($msi) {
+            Copy-Item -Path $msi.FullName -Destination "release-assets/$($msi.Name)"
+          }
+          $manifest | ConvertTo-Json -Depth 5 | Set-Content -Path "release-assets/latest.json" -Encoding utf8
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release-assets/*
+          generate_release_notes: true
+          make_latest: ${{ !contains(github.ref_name, '-') }}
+
+      - name: Upload workflow artifact (manual dispatch)
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: cios-signed-release-assets
+          path: release-assets/*
