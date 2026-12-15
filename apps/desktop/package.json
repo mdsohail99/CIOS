@@ -1,0 +1,21 @@
+{
+  "name": "@cios/desktop",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN ../../LICENSE",
+  "private": true,
+  "scripts": {
+    "build": "tauri build",
+    "build:sidecar": "node scripts/build-sidecar.mjs",
+    "build:tailnet": "node scripts/build-tailnet.mjs",
+    "build:web": "npm run build --prefix ../web",
+    "dev": "tauri dev",
+    "icons": "tauri icon src-tauri/icons/icon.png",
+    "tauri:install": "cargo install tauri-cli --version ^2 --locked",
+    "test": "cargo test --manifest-path src-tauri/Cargo.toml",
+    "test:web": "npm run build --prefix ../web"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "cross-env": "^7.0.3"
+  }
+}

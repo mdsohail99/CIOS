@@ -1,0 +1,151 @@
+{
+ "id": "jobs",
+ "name": "Jobs",
+ "description": "Job feed: search, detail, save, scam override. Search preferences live in core settings.",
+ "version": "1.0.0",
+ "core": false,
+ "toggleable": true,
+ "routes": [
+  {
+   "path": "/api/v1/jobs",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/jobs/discover",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/jobs/{job_id}",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/jobs/{job_id}/save",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/jobs/{job_id}/scam-override",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/jobs",
+   "methods": [
+    "GET"
+   ],
+   "kind": "ui"
+  },
+  {
+   "path": "/jobs/:jobId",
+   "methods": [
+    "GET"
+   ],
+   "kind": "ui"
+  },
+  {
+   "path": "/api/v1/jobs/{job_id}/salary-insight",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/salary-insights",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/digest",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/digest/run",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  }
+ ],
+ "permissions": [
+  "jobs.read",
+  "jobs.write"
+ ],
+ "config_schema": {
+  "locations": {
+   "type": "string_list",
+   "default": [],
+   "description": "Search locations (core settings).",
+   "storage": "core.settings"
+  },
+  "jobTypes": {
+   "type": "string_list",
+   "default": [],
+   "description": "Job types to include (core settings).",
+   "storage": "core.settings"
+  },
+  "minMatch": {
+   "type": "integer",
+   "default": null,
+   "description": "Stored minimum match score 0-100, null means no floor (core settings).",
+   "storage": "core.settings",
+   "minimum": 0,
+   "maximum": 100
+  },
+  "salaryMin": {
+   "type": "number",
+   "default": null,
+   "description": "Stored salary floor, null means none (core settings).",
+   "storage": "core.settings",
+   "minimum": 0
+  },
+  "salaryMustBeDisclosed": {
+   "type": "boolean",
+   "default": false,
+   "description": "Only show jobs with a disclosed salary (core settings).",
+   "storage": "core.settings"
+  },
+  "allowAutoApplyUndisclosedSalary": {
+   "type": "boolean",
+   "default": false,
+   "description": "Allow auto-apply where salary is undisclosed (core settings).",
+   "storage": "core.settings"
+  },
+  "resultsPerPage": {
+   "type": "integer",
+   "default": 20,
+   "description": "Declared default matching the Jobs list limit query parameter (default 20, range 1-100). Declared in the manifest and stored centrally; not yet consumed by the frontend, which still passes its own limit.",
+   "storage": "config_entry",
+   "minimum": 1,
+   "maximum": 100
+  }
+ },
+ "dependencies": [],
+ "events_published": [
+  "job.saved"
+ ],
+ "events_subscribed": [],
+ "frontend": {
+  "route": "/jobs",
+  "page": "apps/web/src/plugins/jobs/page.tsx",
+  "feature_dir": "apps/web/src/plugins/jobs/hooks/",
+  "note": "Sealed plugin package (spec \u00a717): the Jobs section is a package \u2014 manifest, router and services (search, salary, scam, digest) live under apps/api/src/plugins/jobs/ (frontend: apps/web/src/plugins/jobs/). Saved jobs are per-job ConfigEntry rows (key saved:<job_id>) \u2014 data, not config. The daily digest (GET /api/v1/digest) is the saved-search digest shown on the Dashboard; its delivery-dedupe flags live in ConfigEntry (plugin_id 'digest') \u2014 data, not config. Publishes job.saved (publish-only in wave 1; no subscriber)."
+ }
+}

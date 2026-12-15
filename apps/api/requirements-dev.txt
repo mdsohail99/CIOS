@@ -1,0 +1,8 @@
+# Developer/test toolchain (not required to run the API).
+# pytest is already present in CI images; keep bounds loose so the
+# venv is not downgraded when one of these is already installed.
+pytest>=8.3
+ruff>=0.8
+mypy>=1.14
+httpx>=0.28
+openapi-spec-validator>=0.7

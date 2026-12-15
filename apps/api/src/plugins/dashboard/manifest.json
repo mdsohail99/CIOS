@@ -1,0 +1,56 @@
+{
+ "id": "dashboard",
+ "name": "Dashboard",
+ "description": "Landing overview: application stats, pipeline counts, saved searches.",
+ "version": "1.0.0",
+ "core": true,
+ "toggleable": false,
+ "routes": [
+  {
+   "path": "/api/v1/dashboard/stats",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/dashboard/funnel",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/state",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/",
+   "methods": [
+    "GET"
+   ],
+   "kind": "ui"
+  }
+ ],
+ "permissions": [
+  "dashboard.read",
+  "jobs.read",
+  "applications.read"
+ ],
+ "config_schema": {},
+ "dependencies": [
+  "jobs",
+  "applications"
+ ],
+ "events_published": [],
+ "events_subscribed": [],
+ "frontend": {
+  "route": "/",
+  "page": "apps/web/src/plugins/dashboard/page.tsx",
+  "feature_dir": "apps/web/src/plugins/dashboard/hooks/",
+  "note": "Sealed plugin package (spec \u00a717): the Dashboard section is a package \u2014 manifest, router and services live under apps/api/src/plugins/dashboard/ (frontend: apps/web/src/plugins/dashboard/). Core surface, not toggleable. Reads jobs and applications through Core APIs only."
+ }
+}

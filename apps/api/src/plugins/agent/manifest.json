@@ -1,0 +1,285 @@
+{
+ "id": "agent",
+ "name": "Assistant",
+ "description": "In-app assistant chat and Browser Automation (live view, pause, take over, hand back). Plugin id is 'agent' (existing toggle id); display name is Assistant.",
+ "version": "1.0.0",
+ "core": false,
+ "toggleable": true,
+ "routes": [
+  {
+   "path": "/api/v1/agent/chat",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/agent/chat/stream",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/agent/threads",
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/agent/threads/{thread_id}",
+   "methods": [
+    "GET",
+    "DELETE"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/agent/threads/{thread_id}/activate",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/agent/threads/{thread_id}/clear",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/agent/threads/{thread_id}/compact",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/agent/browser",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/agent/browser/{run_id}",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/agent/browser/{run_id}/pause",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/agent/browser/{run_id}/resume",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/agent/browser/{run_id}/take-over",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/agent/browser/{run_id}/hand-back",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/agent/browser/{run_id}/navigate",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/agent/browser/{run_id}/click",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/agent/browser/{run_id}/fill",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/agent/browser/{run_id}/upload-resume",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/agent/browser/{run_id}/close",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/agent/browser/{run_id}/submit",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/agent/browser/{run_id}/back",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/agent/browser/{run_id}/forward",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/agent/browser/{run_id}/reload",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/agent/browser/{run_id}/tabs",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/agent/browser/{run_id}/tabs/{index}/activate",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/agent/browser/{run_id}/tabs/{index}",
+   "methods": [
+    "DELETE"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/agent/browser/{run_id}/stream",
+   "methods": [
+    "WS"
+   ],
+   "kind": "ws"
+  },
+  {
+   "path": "/api/v1/agent/runs/{run_id}",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/agent/qa-memory",
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/agent/qa-memory/{memory_id}",
+   "methods": [
+    "PATCH",
+    "DELETE"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/agent/playbooks",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/agent/playbooks/{rule_id}",
+   "methods": [
+    "DELETE"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/agent/input-requests",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/agent/input-requests/{request_id}/answer",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/agent/input-requests/{request_id}/cancel",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  }
+ ],
+ "permissions": [
+  "agent.chat",
+  "agent.browser",
+  "jobs.read",
+  "applications.read",
+  "applications.write",
+  "resume.read",
+  "resume.tailor",
+  "skills.read",
+  "mcp.call",
+  "events.publish"
+ ],
+ "config_schema": {},
+ "dependencies": [
+  "jobs",
+  "applications",
+  "resume",
+  "skills"
+ ],
+ "events_published": [
+  "application.prepared",
+  "agent.input_request_created"
+ ],
+ "events_subscribed": [
+  "application.submitted",
+  "channels.whatsapp_pair_requested"
+ ],
+ "frontend": {
+  "route": null,
+  "page": null,
+  "feature_dir": "apps/web/src/plugins/agent/hooks/",
+  "note": "Sealed plugin package (spec \u00a717): the Assistant section is a package \u2014 manifest, router and runner/browser modules live under apps/api/src/plugins/agent/ (frontend: apps/web/src/plugins/agent/). Docked panel, not a page \u2014 no UI route. Publishes application.prepared transitively: the agent runner calls the shared apply service, which publishes the event."
+ }
+}

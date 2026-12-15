@@ -1,0 +1,172 @@
+{
+ "id": "resume",
+ "name": "Resume",
+ "description": "Master resume, tailoring to a job, ATS artefacts, document deletion.",
+ "version": "1.0.0",
+ "core": false,
+ "toggleable": true,
+ "routes": [
+  {
+   "path": "/api/v1/resumes",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/resumes/master",
+   "methods": [
+    "GET",
+    "PUT"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/resumes/{resume_id}",
+   "methods": [
+    "PATCH"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/resumes/{resume_id}/approve",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/resumes/{resume_id}/recruiter-review",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/jobs/{job_id}/tailor-resume",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/jobs/{job_id}/tailor-cover-letter",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/jobs/{job_id}/tailor-stream",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/jobs/{job_id}/tailoring-runs",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/cover-letters",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/cover-letters/master",
+   "methods": [
+    "GET",
+    "PUT"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/cover-letters/{cover_id}",
+   "methods": [
+    "PATCH"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/documents/{document_id}/export",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/documents/{document_id}",
+   "methods": [
+    "DELETE"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/documents/{document_id}/select",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/resume",
+   "methods": [
+    "GET"
+   ],
+   "kind": "ui"
+  },
+  {
+   "path": "/api/v1/resumes/upload",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/jobs/{job_id}/documents/upload",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/resumes/generate-master",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/cover-letters/generate-master",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  }
+ ],
+ "permissions": [
+  "resume.read",
+  "resume.write",
+  "resume.tailor",
+  "jobs.read"
+ ],
+ "config_schema": {},
+ "dependencies": [
+  "jobs"
+ ],
+ "events_published": [
+  "resume.updated"
+ ],
+ "events_subscribed": [],
+ "frontend": {
+  "route": "/resume",
+  "page": "apps/web/src/plugins/resume/page.tsx",
+  "feature_dir": "apps/web/src/plugins/resume/hooks/",
+  "note": "Sealed plugin package (spec \u00a717): the Resume section is a package \u2014 manifest, router and services live under apps/api/src/plugins/resume/ (frontend: apps/web/src/plugins/resume/). Resume approval state is data on the Resume row, not config. The page reads Jobs through the Core API to pick a job to tailor for. File upload lives in the plugin router. Publishes resume.updated (activity subscribes)."
+ }
+}

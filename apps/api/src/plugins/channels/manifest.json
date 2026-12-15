@@ -1,0 +1,167 @@
+{
+ "id": "channels",
+ "name": "Channels",
+ "description": "Telegram long-polling and WhatsApp gateway approval cards with fail-closed allowlists and single-use CAS submit.",
+ "version": "1.0.0",
+ "core": false,
+ "toggleable": true,
+ "routes": [
+  {
+   "path": "/api/v1/channels/status",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/channels/telegram/config",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/channels/telegram/token",
+   "methods": [
+    "DELETE"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/channels/telegram/test",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/channels/telegram/poll",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/channels/propose",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/channels/tap",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/channels/whatsapp/config",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/channels/whatsapp/pair",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/channels/whatsapp/pairing",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/channels/whatsapp/disconnect",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/channels/whatsapp/send-media",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  }
+ ],
+ "permissions": [
+  "channels.read",
+  "channels.write",
+  "applications.read",
+  "applications.submit",
+  "events.publish",
+  "config.read",
+  "config.write"
+ ],
+ "config_schema": {
+  "default_channel": {
+   "type": "string",
+   "default": "auto",
+   "description": "Preferred outbound approval channel (auto, telegram, or whatsapp).",
+   "storage": "config_entry",
+   "enum": [
+    "auto",
+    "telegram",
+    "whatsapp"
+   ]
+  },
+  "allowed_telegram_user_id": {
+   "type": "string",
+   "default": "",
+   "description": "Telegram numeric user id allowed to interact with approval cards.",
+   "storage": "config_entry"
+  },
+  "telegram_chat_id": {
+   "type": "string",
+   "default": "",
+   "description": "Optional Telegram chat id for outbound approval cards (defaults to allowed user id).",
+   "storage": "config_entry"
+  },
+  "allowed_whatsapp_jid": {
+   "type": "string",
+   "default": "",
+   "description": "WhatsApp JID or phone identity allowed to reply to approval cards.",
+   "storage": "config_entry"
+  },
+  "whatsapp_adapter": {
+   "type": "string",
+   "default": "playwright",
+   "description": "WhatsApp transport adapter (playwright for Browser Viewport QR, or meta_cloud).",
+   "storage": "config_entry",
+   "enum": [
+    "playwright",
+    "meta_cloud"
+   ]
+  },
+  "whatsapp_phone_number_id": {
+   "type": "string",
+   "default": "",
+   "description": "Meta Cloud Graph API phone_number_id when using the meta_cloud adapter.",
+   "storage": "config_entry"
+  }
+ },
+ "dependencies": [
+  "applications"
+ ],
+ "events_published": [
+  "application.submitted",
+  "channels.whatsapp_pair_requested"
+ ],
+ "events_subscribed": [
+  "agent.input_request_created",
+  "application.prepared"
+ ],
+ "frontend": {
+  "route": null,
+  "page": null,
+  "feature_dir": "apps/web/src/plugins/channels/hooks/",
+  "note": "Configured inside Settings -> Channels; WhatsApp QR opens inside the Browser Viewport."
+ }
+}

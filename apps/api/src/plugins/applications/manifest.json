@@ -1,0 +1,329 @@
+{
+ "id": "applications",
+ "name": "Applications",
+ "description": "Application pipeline: prepare, submit (user or flag-gated agent), status, follow-ups, offer comparison.",
+ "version": "1.0.0",
+ "core": false,
+ "toggleable": true,
+ "routes": [
+  {
+   "path": "/api/v1/jobs/{job_id}/apply",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/applications/batches/preflight",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/applications/batches",
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/applications/batches/{batch_id}",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/applications/batches/{batch_id}/pause",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/applications/batches/{batch_id}/resume",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/applications/batches/{batch_id}/cancel",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/applications/batches/{batch_id}/items/{item_id}/{action}",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/contacts",
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/contacts/proposals",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/contacts/proposals/{proposal_id}/confirm",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/contacts/proposals/{proposal_id}/dismiss",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/contacts/{contact_id}/activity",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/contacts/{contact_id}",
+   "methods": [
+    "PATCH",
+    "DELETE"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/applications/rejection-learning",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/applications/rejection-learning/{event_id}/accept",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/applications/rejection-learning/{event_id}/dismiss",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/applications/follow-ups/overdue",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/rules",
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/rules/{rule_id}",
+   "methods": [
+    "PATCH",
+    "DELETE"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/follow-up-templates",
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/follow-up-templates/{template_id}",
+   "methods": [
+    "PATCH",
+    "DELETE"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/follow-up-templates/{template_id}/render",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/applications/trash",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/applications",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/applications/{application_id}",
+   "methods": [
+    "GET",
+    "PATCH",
+    "DELETE"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/applications/{application_id}/restore",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/applications/{application_id}/confirmation-screenshot",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/applications/{application_id}/status",
+   "methods": [
+    "PATCH"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/applications/{application_id}/submit",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/applications/{application_id}/follow-up/draft",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/applications/{application_id}/follow-up-schedule",
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/follow-up-schedule/{schedule_id}/done",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/follow-up-schedule/{schedule_id}/snooze",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/follow-ups/{follow_up_id}/approve",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/applications/{application_id}/offer",
+   "methods": [
+    "GET",
+    "PUT"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/offers/compare",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/applications",
+   "methods": [
+    "GET"
+   ],
+   "kind": "ui"
+  },
+  {
+   "path": "/applications/:id",
+   "methods": [
+    "GET"
+   ],
+   "kind": "ui"
+  }
+ ],
+ "permissions": [
+  "applications.read",
+  "applications.write",
+  "applications.submit",
+  "jobs.read",
+  "resume.read",
+  "events.publish"
+ ],
+ "config_schema": {
+  "followUpAfterDays": {
+   "type": "integer",
+   "default": 7,
+   "description": "Declared default matching services/follow_up.py FOLLOW_UP_AFTER_DAYS (7-day no-response rule). Declared in the manifest and stored centrally; not yet consumed \u2014 the service still uses its constant.",
+   "storage": "config_entry",
+   "minimum": 1,
+   "maximum": 30
+  }
+ },
+ "dependencies": [
+  "jobs",
+  "resume"
+ ],
+ "events_published": [
+  "application.prepared",
+  "application.submitted",
+  "application.status_changed",
+  "follow_up.approved"
+ ],
+ "events_subscribed": [],
+ "frontend": {
+  "route": "/applications",
+  "page": "apps/web/src/plugins/applications/page.tsx",
+  "feature_dir": "apps/web/src/plugins/applications/hooks/",
+  "note": "Sealed plugin package (spec \u00a717): the Applications section is a package \u2014 manifest, router and services live under apps/api/src/plugins/applications/ (frontend: apps/web/src/plugins/applications/). Events are published by the shared apply service (apps/api/src/core/apply.py) and by the router (application.status_changed, follow_up.approved); the activity plugin subscribes and writes the audit rows. followUpAfterDays is consumed by draft_follow_up via the registry config."
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "id": "interview",
+ "name": "Interviews",
+ "description": "Interview prep packs for an application. Plugin id is 'interview' (existing toggle id); display name is Interviews.",
+ "version": "1.0.0",
+ "core": false,
+ "toggleable": true,
+ "routes": [
+  {
+   "path": "/api/v1/interviews/prep",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/interview",
+   "methods": [
+    "GET"
+   ],
+   "kind": "ui"
+  },
+  {
+   "path": "/api/v1/voice/status",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/voice/sessions",
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/voice/sessions/{session_id}",
+   "methods": [
+    "GET"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/voice/stt/{provider_id}/key",
+   "methods": [
+    "GET",
+    "POST",
+    "DELETE"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/voice/tts/{provider_id}/key",
+   "methods": [
+    "GET",
+    "POST",
+    "DELETE"
+   ],
+   "kind": "api"
+  },
+  {
+   "path": "/api/v1/voice/speak",
+   "methods": [
+    "POST"
+   ],
+   "kind": "api"
+  }
+ ],
+ "permissions": [
+  "interviews.read",
+  "interviews.write",
+  "applications.read",
+  "skills.read",
+  "providers.write"
+ ],
+ "config_schema": {},
+ "dependencies": [
+  "skills",
+  "applications"
+ ],
+ "events_published": [
+  "interview.scheduled"
+ ],
+ "events_subscribed": [],
+ "frontend": {
+  "route": "/interview",
+  "page": "apps/web/src/plugins/interview/page.tsx",
+  "feature_dir": "apps/web/src/plugins/interview/hooks/",
+  "note": "Sealed plugin package (spec \u00a717): the Interviews section is a package \u2014 manifest, router and services live under apps/api/src/plugins/interview/ (frontend: apps/web/src/plugins/interview/). The page reads Applications through the Core API to pick an application to prep for. The prep endpoint lives in the plugin router. Voice practice is in the plugin router; the page still labels it 'coming soon'. 'interview.scheduled' is published by the calendar flow (services/calendar.py) when an interview invite becomes a calendar event; it has no activity subscriber yet (B1 — needs a product decision)."
+ }
+}

@@ -1,0 +1,82 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+*secret*
+id_rsa*
+id_ed25519*
+~/.ssh/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+
+# Dependencies and build output
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+target/
+out/
+*.tsbuildinfo
+
+# Tauri / desktop
+apps/desktop/src-tauri/target/
+apps/desktop/src-tauri/gen/
+
+# IDE and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs and local storage
+*.log
+coverage/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Playwright e2e (tests/e2e/)
+tests/e2e/.test-results/
+tests/e2e/.app-test-results/
+tests/e2e/playwright-report/
+backups/
+*.db-journal
+
+# Playwright e2e fixtures (deterministic source status, run logs)
+tests/e2e/.search-status.json
+tests/e2e/.run-log*.txt
+
+# PyInstaller sidecar & optional Go tailnet sidecar builds
+apps/desktop/src-tauri/sidecar/
+apps/desktop/src-tauri/.pyi-work/
+apps/desktop/src-tauri/.pyi-build.log
+services/tailnet/bin/
+
+# Dev-only artifacts excluded from the public `main` release branch
+/tests/
+/infra/
+/prototype/
+/docker-compose.yaml
+/packages/skills-taxonomy/
+apps/desktop/DISTRIBUTION-SETUP.md
+scripts/sync_dev_to_main.py
+/docs/*
+!/docs/api/
+/docs/api/*
+!/docs/api/openapi.yaml
+**/.gitkeep
