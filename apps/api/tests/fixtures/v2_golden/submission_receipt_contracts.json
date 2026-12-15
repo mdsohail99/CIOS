@@ -1,0 +1,25 @@
+{
+  "source": "CIOS V2 tests/e2e/test_submission_receipt_matcher.py + §15 prose false-positive traps",
+  "before_body": "Review your application before you submit.",
+  "accept_cases": [
+    "Application received.",
+    "✓ Application received — thank you!",
+    "We received your application.",
+    "We've received your application.",
+    "We have received your application.",
+    "Thank you for applying! Your application has been received.",
+    "Your application has been submitted successfully.",
+    "Thanks for applying!",
+    "Application submitted."
+  ],
+  "refuse_cases": [
+    "Your application is complete. Please review and submit.",
+    "Thank you for your interest in Acme Corp.",
+    "An application received after the deadline will not be considered.",
+    "Each application received is reviewed within five business days.",
+    "Each application received after the closing date is archived automatically.",
+    "The application submitted before Friday will be reviewed by the panel."
+  ],
+  "rejection_copy": "We were unable to submit your application. Please correct the errors below.",
+  "unchanged_page_is_never_receipt": true
+}

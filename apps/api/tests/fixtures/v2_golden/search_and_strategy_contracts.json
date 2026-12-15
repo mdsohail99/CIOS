@@ -1,0 +1,91 @@
+{
+  "source": "CIOS V2 core/doc_export.py, config/scoring.yaml, ai/strategy.py, plugins/direct/adapters.yaml, tests/test_direct_plugin.py, tests/test_bayt.py, intelligence/posting_legitimacy.py, tests/test_batch_sponsorship_filter.py",
+  "doc_export": {
+    "font": "Times New Roman",
+    "page_w_mm": 215.9,
+    "page_h_mm": 279.4,
+    "margin_lr_mm": 11.9,
+    "margin_tb_mm": 6.6,
+    "content_w_mm": 192.1
+  },
+  "matching_weights": {
+    "titleMatch": 20,
+    "techStack": 35,
+    "locationFit": 15,
+    "salaryFit": 15,
+    "seniority": 15
+  },
+  "strategy": {
+    "apply_now_threshold": 62,
+    "hold_threshold": 40,
+    "min_evidence_coverage": 45.0,
+    "max_hold_days": 30
+  },
+  "workday_url_cases": [
+    {
+      "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite",
+      "expected": {"tenant": "nvidia", "host": "wd5", "site": "NVIDIAExternalCareerSite"}
+    },
+    {
+      "url": "https://stryker.wd1.myworkdayjobs.com/StrykerCareers",
+      "expected": {"tenant": "stryker", "host": "wd1", "site": "StrykerCareers"}
+    },
+    {
+      "url": "https://acme.wd3.myworkdayjobs.com/en-us/External",
+      "expected": {"tenant": "acme", "host": "wd3", "site": "External"}
+    },
+    {
+      "url": "https://acme.wd3.myworkdayjobs.com/wday/cxs/acme/External/jobs",
+      "expected": {"tenant": "acme", "host": "wd3", "site": "External"}
+    }
+  ],
+  "workday_posting_cases": [
+    {
+      "name": "relative_external_path_prepends_site",
+      "raw": {"title": "Platform Engineer", "externalPath": "/job/Remote/Platform-Engineer_JR123", "locationsText": "Remote"},
+      "company": "Acme",
+      "tenant": "acme",
+      "site": "External",
+      "host": "wd3",
+      "expected_url": "https://acme.wd3.myworkdayjobs.com/External/job/Remote/Platform-Engineer_JR123"
+    },
+    {
+      "name": "already_prefixed_external_path_not_doubled",
+      "raw": {"title": "Backend Engineer", "externalPath": "/External/job/NYC/Backend-Engineer_JR456", "locationsText": "NYC"},
+      "company": "Acme",
+      "tenant": "acme",
+      "site": "External",
+      "host": "wd3",
+      "expected_url": "https://acme.wd3.myworkdayjobs.com/External/job/NYC/Backend-Engineer_JR456"
+    }
+  ],
+  "bayt_url_cases": [
+    {
+      "query": "python",
+      "location": "",
+      "expected_url": "https://www.bayt.com/en/jobs/?keywords=python"
+    },
+    {
+      "query": "python",
+      "location": "Riyadh",
+      "expected_url": "https://www.bayt.com/en/jobs/?keywords=python&location=Riyadh"
+    }
+  ],
+  "sponsorship_cases": {
+    "positive_blocked": [
+      "Senior Engineer. We do not offer visa sponsorship for this role.",
+      "No visa sponsorship is available for this position.",
+      "Candidates must be authorized to work in the United States without sponsorship.",
+      "This role is restricted to US citizens only.",
+      "Unfortunately we cannot provide sponsorship or no H-1B transfers.",
+      "We will not sponsor work visas now or in the future.",
+      "We don't offer sponsorship for this role.",
+      "No work visa support is available."
+    ],
+    "negative_allowed": [
+      "Senior Engineer. We sponsor visas for exceptional candidates.",
+      "Visa sponsorship and relocation support are available for this role.",
+      "Join our distributed Python team building payment infrastructure."
+    ]
+  }
+}

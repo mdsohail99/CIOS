@@ -1,0 +1,14 @@
+# Geo mapping for plugins (config/plugins_regions.yaml equivalent).
+# "global" plugins run for every search; a regional plugin runs only
+# when the search's resolved region is listed. Regions come from the
+# user's search location — no region is preferred or first.
+regions:
+  global: [greenhouse, ashby, lever, smartrecruiters, direct, remotive,
+           himalayas, remoteok, hackernews, linkedin, ycombinator, adzuna]
+  australia: []
+  us: [themuse, builtin, idealist]
+  europe: [arbeitnow]
+  in: []
+  me: [bayt]
+  uk: []
+  apac: []

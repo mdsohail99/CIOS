@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="cios-bg" x1="12" y1="8" x2="88" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#222326"/>
+      <stop offset="100%" stop-color="#111214"/>
+    </linearGradient>
+    <linearGradient id="cios-gold" x1="18" y1="16" x2="80" y2="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6E0B5"/>
+      <stop offset="50%" stop-color="#D7AC6E"/>
+      <stop offset="100%" stop-color="#B0813E"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="96" height="96" rx="22" fill="url(#cios-bg)" stroke="#383A40" stroke-width="1.5"/>
+  <!-- Outer C ring (upper-left to right & lower-right, with clean gap for diagonal shaft) -->
+  <path d="M 73 27 A 31 31 0 1 0 26 67" stroke="url(#cios-gold)" stroke-width="6.5" stroke-linecap="butt"/>
+  <path d="M 38 77 A 31 31 0 0 0 73 70" stroke="url(#cios-gold)" stroke-width="6.5" stroke-linecap="butt"/>
+  <!-- Inner C ring -->
+  <path d="M 66 34 A 22 22 0 1 0 33 61" stroke="url(#cios-gold)" stroke-width="5.2" stroke-linecap="butt"/>
+  <path d="M 43 70 A 22 22 0 0 0 66 64" stroke="url(#cios-gold)" stroke-width="5.2" stroke-linecap="butt"/>
+  <!-- Precision diagonal upward career arrow -->
+  <path d="M 20 80 L 53 47" stroke="url(#cios-gold)" stroke-width="7.2" stroke-linecap="butt"/>
+  <path d="M 39 44 H 59 V 64 L 51 56 V 51 H 46 Z" fill="url(#cios-gold)"/>
+</svg>

@@ -1,0 +1,78 @@
+{
+  "source": "CIOS V2 core/ats_fingerprint.py, tests/test_ats_fingerprint.py, V3 browser-worker & playbook PII refusal contracts",
+  "ats_cases": [
+    {"url": "https://boards.greenhouse.io/acme/jobs/123", "html": "", "expected": "greenhouse"},
+    {"url": "https://job-boards.eu.greenhouse.io/acme/jobs/456", "html": "", "expected": "greenhouse"},
+    {"url": "https://careers.acme.example/apply", "html": "<footer>Powered by Greenhouse</footer>", "expected": "greenhouse"},
+    {"url": "https://jobs.lever.co/acme/abc-123", "html": "", "expected": "lever"},
+    {"url": "https://careers.acme.example/apply", "html": "<div>Powered by Lever</div>", "expected": "lever"},
+    {"url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite", "html": "", "expected": "workday"},
+    {"url": "https://careers.acme.example/apply", "html": "<div data-automation-id=\"workday\">Apply</div>", "expected": "workday"},
+    {"url": "https://jobs.ashbyhq.com/acme/role-1", "html": "", "expected": "ashby"},
+    {"url": "https://careers.acme.example/apply", "html": "<span>Powered by Ashby</span>", "expected": "ashby"},
+    {"url": "https://jobs.smartrecruiters.com/Acme/743999", "html": "", "expected": "smartrecruiters"},
+    {"url": "https://careers.acme.example/apply", "html": "<span>Powered by SmartRecruiters</span>", "expected": "smartrecruiters"},
+    {"url": "https://www.linkedin.com/jobs/view/123456/", "html": "", "expected": "linkedin-easy-apply"},
+    {"url": "https://careers.acme.example/apply", "html": "<button>LinkedIn Easy Apply</button>", "expected": "linkedin-easy-apply"},
+    {"url": "https://www.seek.com.au/job/999999", "html": "", "expected": "seek"},
+    {"url": "https://careers.acme.example/apply", "html": "<button>SEEK Quick Apply</button>", "expected": "seek"},
+    {"url": "https://careers.example.org/open-roles", "html": "<main><h1>Apply Today</h1></main>", "expected": "generic"}
+  ],
+  "normalize_yesno_cases": [
+    {"value": "yes", "options": ["Yes", "No"], "expected": "Yes"},
+    {"value": "true", "options": [{"text": "Yes"}, {"text": "No"}], "expected": "Yes"},
+    {"value": "requires_now", "options": ["Yes", "No"], "expected": "Yes"},
+    {"value": "no", "options": ["Yes", "No"], "expected": "No"},
+    {"value": "false", "options": ["Yes", "No"], "expected": "No"},
+    {"value": "not_required", "options": ["Yes", "No"], "expected": "No"},
+    {"value": "I do not need sponsorship", "options": ["Yes", "No"], "expected": "No"},
+    {"value": "no, thank you", "options": ["Yes", "No"], "expected": "No"},
+    {"value": "maybe", "options": ["Yes", "No", "Maybe"], "expected": "maybe"},
+    {"value": "requires_now", "options": ["Require sponsorship", "Do not require"], "expected": "requires_now"}
+  ],
+  "file_input_selector_cases": [
+    {
+      "field": {"id": "resume_upload", "name": "resume", "frame": ""},
+      "expected_selector": "#resume_upload",
+      "expected_frame": null
+    },
+    {
+      "field": {"id": "file.0", "name": "cv", "frame": "iframe[1]"},
+      "expected_selector": "input[type=\"file\"][id=\"file.0\"]",
+      "expected_frame": 1
+    },
+    {
+      "field": {"id": "", "name": "resume_file", "frame": "iframe[0]"},
+      "expected_selector": "input[type=\"file\"][name=\"resume_file\"]",
+      "expected_frame": 0
+    },
+    {
+      "field": {"id": "", "name": "", "frame": ""},
+      "expected_selector": null,
+      "expected_frame": null
+    },
+    {
+      "field": null,
+      "expected_selector": null,
+      "expected_frame": null
+    }
+  ],
+  "playbook_pii_refusal_cases": [
+    {
+      "rule_key": "contact_hint",
+      "payload": {"hint": "Fill with candidate@example.org"}
+    },
+    {
+      "rule_key": "ssn_hint",
+      "payload": {"hint": "Use 123-45-6789"}
+    },
+    {
+      "rule_key": "phone_hint",
+      "payload": {"hint": "Enter +1 555-234-5678"}
+    },
+    {
+      "rule_key": "auto_submit_bypass",
+      "payload": {"action": "skip_human_approval and auto_click_submit"}
+    }
+  ]
+}

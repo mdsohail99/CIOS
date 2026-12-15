@@ -1,0 +1,84 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "app": {
+    "security": {
+      "csp": "default-src 'self'; connect-src 'self' http://127.0.0.1:* ws://127.0.0.1:*; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data:"
+    },
+    "windows": [
+      {
+        "center": true,
+        "create": false,
+        "fullscreen": false,
+        "height": 800,
+        "label": "main",
+        "minHeight": 600,
+        "minWidth": 360,
+        "resizable": true,
+        "title": "CIOS",
+        "width": 1280
+      }
+    ],
+    "withGlobalTauri": true
+  },
+  "build": {
+    "beforeBuildCommand": "npm run build:web",
+    "beforeDevCommand": "npm run dev --prefix ../web",
+    "devUrl": "http://localhost:5173",
+    "frontendDist": "../../web/dist"
+  },
+  "bundle": {
+    "active": true,
+    "createUpdaterArtifacts": true,
+    "category": "Productivity",
+    "copyright": "Copyright (c) 2026 Sohail Mohammed",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.png",
+      "icons/icon.ico",
+      "icons/icon.icns"
+    ],
+    "linux": {
+      "appimage": {
+        "bundleMediaFramework": false
+      },
+      "deb": {
+        "depends": []
+      }
+    },
+    "longDescription": "CIOS - job search, tailored applications, CRM tracking, interview prep and skills. Local-first desktop app: same React frontend, local FastAPI server, local SQLite database.",
+    "macOS": {
+      "entitlements": "entitlements.plist",
+      "frameworks": [],
+      "minimumSystemVersion": "10.15"
+    },
+    "shortDescription": "Career Intelligence Operating System",
+    "targets": [
+      "msi",
+      "nsis"
+    ],
+    "windows": {
+      "digestAlgorithm": "sha256",
+      "nsis": {
+        "installMode": "currentUser"
+      },
+      "wix": {
+        "language": "en-US"
+      }
+    }
+  },
+  "identifier": "app.cios.desktop",
+  "plugins": {
+    "updater": {
+      "active": true,
+      "dialog": false,
+      "endpoints": [
+        "https://github.com/mdsohail99/CIOS/releases/latest/download/latest.json"
+      ],
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDFCMjNCNTAzMDUxNDNCRTIKUldUaU94UUZBN1VqRzFGL0xEcUlrQk8vSEs1WUhHTWpnZUY0bWcyZ0Y3L2Q3NjB0NEVjdktuWFgK"
+    }
+  },
+  "productName": "CIOS",
+  "version": "1.0.0"
+}

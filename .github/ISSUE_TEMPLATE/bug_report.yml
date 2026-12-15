@@ -1,0 +1,38 @@
+name: Bug Report
+description: Report a reproducible bug in CIOS (local web or desktop).
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform / Runtime
+      options:
+        - Local Web (Windows)
+        - Local Web (macOS)
+        - Local Web (Linux)
+        - Desktop App (Windows .msi / .exe)
+        - Desktop App (built from source on macOS / Linux)
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or screenshots
+      description: Please redact any API keys, tokens, or personal resume details before pasting.

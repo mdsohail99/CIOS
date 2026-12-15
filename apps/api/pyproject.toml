@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cios-api"
+version = "1.0.0"
+description = "CIOS Career Intelligence Operating System — FastAPI backend"
+license = "PolyForm-Noncommercial-1.0.0"
+requires-python = ">=3.12"
+dependencies = ["fastapi"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+# B008 is ignored repo-wide for the API package: FastAPI dependency
+# injection is declared via `Depends(...)`, `Query(...)`, `File(...)` and
+# the project's own `require_permission(...)` / `require_role(...)` calls
+# in parameter defaults. FastAPI evaluates these per request; they are not
+# shared mutable defaults, so B008 is a false positive here. This is the
+# standard FastAPI resolution for B008 (no code change can express the
+# same injection). Applies to apps/api/src and apps/api/tests; services/
+# has no B008 sites.
+ignore = ["B008"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+ignore_missing_imports = true
+# SQLAlchemy plugin: understands declarative models (Mapped/mapped_column
+# AND the legacy Column() style) so attribute access yields the Python
+# type (str, int, datetime, ...) instead of Column[...]. Without it,
+# every model attribute reads as Column[T] and every use site errors.
+plugins = ["sqlalchemy.ext.mypy.plugin"]

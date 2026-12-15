@@ -1,0 +1,16 @@
+# Gitleaks allowlist — verified false-positive fingerprints (NOT secrets).
+#
+# Idealist Algolia public client-side search-only key (visible in Idealist's
+# public page HTML; read-only search on a public index, overridable via
+# IDEALIST_APP_ID / IDEALIST_SEARCH_KEY). No other fingerprint is allowlisted.
+services/search/cios_search/plugins/idealist/plugin.py:generic-api-key:57
+# Verified synthetic test fixtures / idempotency keys in unit tests (NOT secrets):
+apps/api/tests/unit/test_apply.py:generic-api-key:194
+apps/api/tests/unit/test_apply.py:generic-api-key:205
+apps/api/tests/unit/test_agent_workspace_context.py:generic-api-key:136
+apps/api/tests/unit/test_crm_skills_dashboard_and_sse.py:generic-api-key:450
+apps/api/tests/unit/test_recruiter_review_and_prep.py:generic-api-key:470
+apps/api/tests/unit/test_qa_memory.py:generic-api-key:77
+apps/api/tests/unit/test_qa_memory.py:generic-api-key:78
+apps/api/tests/unit/test_qa_memory.py:generic-api-key:80
+apps/api/tests/unit/test_security_hardening.py:generic-api-key:341

@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "ES2020", "useDefineForClassFields": true, "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "ESNext", "skipLibCheck": true, "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true, "resolveJsonModule": true, "isolatedModules": true,
+    "moduleDetection": "force", "noEmit": true, "jsx": "react-jsx", "strict": true,
+    "noUnusedLocals": true, "noUnusedParameters": true, "noFallthroughCasesInSwitch": true,
+    "types": ["vitest/globals"], "baseUrl": ".",
+    "paths": { "@cios/shared-types": ["../../packages/shared-types/src/index.ts"], "@cios/design-system": ["../../packages/design-system/src/index.ts"], "react/jsx-runtime": ["./node_modules/@types/react/jsx-runtime"], "vitest": ["./node_modules/vitest/dist/index.d.ts"], "@testing-library/react": ["./node_modules/@testing-library/react/types/index.d.ts"], "@/*": ["./src/*"] }
+  },
+  "include": ["src", "vite.config.ts", "../../packages/design-system/src"]
+}
