@@ -359,7 +359,7 @@ dependencies = [
 name = "cios-desktop"
 version = "1.0.0"
 dependencies = [
- "getrandom 0.3.4",
+ "getrandom 0.4.3",
  "hex",
  "libc",
  "rusqlite",
