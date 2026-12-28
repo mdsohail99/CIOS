@@ -27,7 +27,7 @@ opentelemetry-instrumentation-sqlalchemy==0.66b2
 python-multipart==0.0.34
 email-validator==2.2.0
 keyring==25.2.0
-sentry-sdk==2.23.1
+sentry-sdk==3.1.0
 opentelemetry-exporter-otlp-proto-http==1.45.2
 PyYAML==6.0.4
 rapidfuzz==3.14.7
