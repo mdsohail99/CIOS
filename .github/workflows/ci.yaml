@@ -112,7 +112,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Set up Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
           go-version: "1.23"
       - name: Tidy, vet, test & build cios-tailnet
@@ -182,7 +182,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Set up Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
           go-version: "1.23"
       - name: Build cios-tailnet sidecar
