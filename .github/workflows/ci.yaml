@@ -90,7 +90,7 @@ jobs:
         run: npm run test:e2e --prefix apps/web
       - name: Upload Playwright failure artifacts
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: e2e-web-results
           path: tests/e2e/.test-results
@@ -200,7 +200,7 @@ jobs:
       - name: Build desktop installers (unsigned)
         run: npm run build --prefix apps/desktop -- --target x86_64-pc-windows-msvc --bundles msi,nsis
       - name: Upload Windows installers
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: cios-windows-installers
           path: |
